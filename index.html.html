@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة تداول السوق السعودي | Saudi Market Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0a0e17;
+  --bg-secondary: #111827;
+  --bg-card: #1a2332;
+  --bg-card-hover: #1f2b3d;
+  --bg-input: #0f1724;
+  --border: #1e3a5f;
+  --border-light: #2a4a6b;
+  --text-primary: #e8edf5;
+  --text-secondary: #8899aa;
+  --text-muted: #556677;
+  --accent-green: #00e676;
+  --accent-green-dim: #00c853;
+  --accent-green-bg: rgba(0,230,118,0.08);
+  --accent-red: #ff1744;
+  --accent-red-dim: #d50000;
+  --accent-red-bg: rgba(255,23,68,0.08);
+  --accent-blue: #2979ff;
+  --accent-blue-bg: rgba(41,121,255,0.1);
+  --accent-gold: #ffd740;
+  --accent-gold-bg: rgba(255,215,64,0.1);
+  --accent-purple: #b388ff;
+  --accent-purple-bg: rgba(179,136,255,0.1);
+  --accent-cyan: #18ffff;
+  --accent-orange: #ff9100;
+  --gradient-green: linear-gradient(135deg, #00e676, #00c853);
+  --gradient-red: linear-gradient(135deg, #ff1744, #d50000);
+  --gradient-blue: linear-gradient(135deg, #2979ff, #1565c0);
+  --gradient-gold: linear-gradient(135deg, #ffd740, #ffab00);
+  --shadow-glow-green: 0 0 20px rgba(0,230,118,0.15);
+  --shadow-glow-blue: 0 0 20px rgba(41,121,255,0.15);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --font-display: 'Cairo', sans-serif;
+  --font-body: 'Tajawal', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+
+/* ===== HEADER / NAV ===== */
+.top-bar {
+  background: linear-gradient(180deg, rgba(10,14,23,0.98), rgba(10,14,23,0.92));
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 22px;
+  background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+.logo span { font-weight: 400; opacity: 0.7; font-size: 13px; margin-right: 8px; }
+.nav-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-input);
+  border-radius: 10px;
+  padding: 4px;
+}
+.nav-tab {
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: none;
+  background: transparent;
+  transition: all 0.25s;
+  white-space: nowrap;
+}
+.nav-tab:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+.nav-tab.active {
+  background: var(--accent-blue);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 2px 12px rgba(41,121,255,0.3);
+}
+.portfolio-summary {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-size: 13px;
+}
+.portfolio-summary .item { display: flex; flex-direction: column; align-items: center; }
+.portfolio-summary .label { color: var(--text-muted); font-size: 10px; }
+.portfolio-summary .value { font-family: var(--font-mono); font-weight: 600; }
+.portfolio-summary .positive { color: var(--accent-green); }
+.portfolio-summary .negative { color: var(--accent-red); }
+
+/* ===== PAGES ===== */
+.page { display: none; padding: 20px 24px; animation: fadeIn 0.3s; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+/* ===== STRATEGY FILTER PAGE ===== */
+.filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.filter-header h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.filter-header h2 .icon { font-size: 28px; }
+
+.strategy-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.strategy-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.strategy-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100%;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  transition: all 0.25s;
+}
+.strategy-card:hover { border-color: var(--border-light); transform: translateY(-2px); }
+.strategy-card.active { border-color: var(--accent-blue); background: var(--accent-blue-bg); }
+.strategy-card.active::before { background: var(--accent-blue); }
+.strategy-card .s-icon { font-size: 24px; margin-bottom: 8px; }
+.strategy-card .s-name { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+.strategy-card .s-desc { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+.strategy-card .s-count {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--accent-blue);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-family: var(--font-mono);
+}
+
+/* Add Stock Form */
+.add-stock-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.add-stock-section h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+.form-group { display: flex; flex-direction: column; gap: 4px; }
+.form-group label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.form-group input, .form-group select {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--accent-blue); }
+.form-group input::placeholder { color: var(--text-muted); }
+.form-group select option { background: var(--bg-secondary); }
+
+.btn {
+  padding: 10px 24px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-primary {
+  background: var(--gradient-blue);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(41,121,255,0.25);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(41,121,255,0.35); }
+.btn-success { background: var(--gradient-green); color: #000; }
+.btn-danger { background: var(--gradient-red); color: #fff; }
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.btn-outline:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+.btn-sm { padding: 6px 14px; font-size: 12px; }
+
+/* Results Table */
+.results-section { margin-top: 16px; }
+.results-table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+thead th {
+  background: var(--bg-card);
+  padding: 12px 14px;
+  text-align: right;
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+thead th:hover { color: var(--text-secondary); }
+tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(30,58,95,0.3);
+  white-space: nowrap;
+}
+tbody tr { transition: background 0.15s; }
+tbody tr:hover { background: var(--bg-card-hover); }
+tbody tr.clickable { cursor: pointer; }
+.ticker-cell {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent-cyan);
+  font-size: 14px;
+}
+.price-cell { font-family: var(--font-mono); font-weight: 600; }
+.change-positive { color: var(--accent-green); }
+.change-negative { color: var(--accent-red); }
+.strategy-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.badge-breakout { background: var(--accent-green-bg); color: var(--accent-green); border: 1px solid rgba(0,230,118,0.2); }
+.badge-wave { background: var(--accent-blue-bg); color: var(--accent-blue); border: 1px solid rgba(41,121,255,0.2); }
+.badge-accumulation { background: var(--accent-gold-bg); color: var(--accent-gold); border: 1px solid rgba(255,215,64,0.2); }
+.badge-triangle { background: var(--accent-purple-bg); color: var(--accent-purple); border: 1px solid rgba(179,136,255,0.2); }
+.badge-elliott { background: rgba(255,145,0,0.1); color: var(--accent-orange); border: 1px solid rgba(255,145,0,0.2); }
+.badge-super { background: rgba(24,255,255,0.08); color: var(--accent-cyan); border: 1px solid rgba(24,255,255,0.2); }
+
+.score-bar {
+  width: 60px;
+  height: 6px;
+  background: var(--bg-input);
+  border-radius: 3px;
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+.score-bar-fill { height: 100%; border-radius: 3px; transition: width 0.5s; }
+.score-high .score-bar-fill { background: var(--accent-green); }
+.score-medium .score-bar-fill { background: var(--accent-gold); }
+.score-low .score-bar-fill { background: var(--accent-red); }
+
+/* ===== STOCK DETAIL MODAL ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  overflow-y: auto;
+  padding: 30px;
+}
+.modal-overlay.active { display: flex; justify-content: center; }
+.modal-content {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  animation: modalIn 0.3s;
+}
+@keyframes modalIn { from { opacity:0; transform:scale(0.95); } to { opacity:1; transform:scale(1); } }
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-header h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 24px;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.modal-close:hover { background: var(--bg-card); color: var(--text-primary); }
+.modal-body { padding: 24px; }
+
+/* Analysis Tabs in Modal */
+.analysis-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-input);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+.analysis-tab {
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: none;
+  background: transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+  font-family: var(--font-body);
+}
+.analysis-tab.active { background: var(--accent-blue); color: #fff; }
+
+.analysis-panel { display: none; animation: fadeIn 0.3s; }
+.analysis-panel.active { display: block; }
+
+/* Valuation Box */
+.valuation-box {
+  background: linear-gradient(135deg, rgba(41,121,255,0.08), rgba(0,230,118,0.05));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+}
+.val-item { text-align: center; }
+.val-item .val-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; }
+.val-item .val-value { font-family: var(--font-mono); font-weight: 700; font-size: 18px; }
+.val-item .val-sub { font-size: 10px; color: var(--text-muted); }
+
+/* Analysis Sections */
+.analysis-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.analysis-section h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-cyan);
+}
+.analysis-section p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+.metric-card {
+  background: var(--bg-input);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+}
+.metric-card .m-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+.metric-card .m-value { font-family: var(--font-mono); font-weight: 700; font-size: 16px; }
+.metric-card .m-detail { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+.trade-plan {
+  background: linear-gradient(135deg, rgba(0,230,118,0.06), rgba(255,23,68,0.04));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.trade-plan .tp-item { text-align: center; }
+.trade-plan .tp-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+.trade-plan .tp-value { font-family: var(--font-mono); font-weight: 700; font-size: 18px; }
+.tp-entry .tp-value { color: var(--accent-blue); }
+.tp-stop .tp-value { color: var(--accent-red); }
+.tp-target .tp-value { color: var(--accent-green); }
+
+/* Chart Area */
+.chart-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+  position: relative;
+}
+.chart-canvas { width: 100%; height: 350px; background: var(--bg-input); border-radius: var(--radius-sm); overflow: hidden; }
+canvas { display: block; }
+
+/* ===== PORTFOLIO PAGE ===== */
+.portfolio-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.port-stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.port-stat-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+}
+.port-stat-card.total-val::after { background: var(--gradient-blue); }
+.port-stat-card.total-pnl::after { background: var(--gradient-green); }
+.port-stat-card.day-change::after { background: var(--gradient-gold); }
+.port-stat-card .ps-label { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+.port-stat-card .ps-value { font-family: var(--font-mono); font-weight: 700; font-size: 24px; }
+.port-stat-card .ps-sub { font-size: 12px; margin-top: 4px; }
+
+/* ===== FILTER SCORING PAGE ===== */
+.factor-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.factor-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.factor-card h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.factor-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 12px;
+}
+.factor-row .f-name { color: var(--text-secondary); }
+.factor-row .f-value { font-family: var(--font-mono); font-weight: 600; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .top-bar { flex-wrap: wrap; height: auto; padding: 12px; gap: 8px; }
+  .nav-tabs { overflow-x: auto; width: 100%; }
+  .portfolio-summary { display: none; }
+  .page { padding: 12px; }
+  .form-grid { grid-template-columns: 1fr 1fr; }
+  .strategy-cards { grid-template-columns: repeat(3, 1fr); }
+  .trade-plan { grid-template-columns: 1fr; }
+  .modal-overlay { padding: 10px; }
+}
+@media (max-width: 480px) {
+  .strategy-cards { grid-template-columns: repeat(2, 1fr); }
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+/* Pulse animation */
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
+.pulse { animation: pulse 2s infinite; }
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+.empty-state .es-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.5; }
+.empty-state .es-text { font-size: 15px; margin-bottom: 8px; }
+.empty-state .es-sub { font-size: 12px; }
+
+/* Rating stars */
+.rating { display: flex; gap: 2px; }
+.rating .star { color: var(--accent-gold); font-size: 12px; }
+.rating .star.empty { color: var(--text-muted); }
+
+/* Tooltip */
+.tooltip {
+  position: relative;
+  cursor: help;
+}
+.tooltip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 100%;
+  right: 50%;
+  transform: translateX(50%);
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 10;
+}
+.tooltip:hover::after { opacity: 1; }
+
+/* Tab btn group */
+.btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<div class="top-bar">
+  <div class="logo">SaudiPro <span>Trading Platform</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('filter')">🤖 الفلتر والبوت</button>
+    <button class="nav-tab" onclick="showPage('portfolio')">💼 المحفظة</button>
+    <button class="nav-tab" onclick="showPage('scoring')">📊 التقييم المركب</button>
+    <button class="nav-tab" onclick="showPage('watchlist')">⭐ قائمة المراقبة</button>
+  </div>
+  <div class="portfolio-summary">
+    <div class="item">
+      <span class="label">قيمة المحفظة</span>
+      <span class="value" id="totalPortValue">0.00</span>
+    </div>
+    <div class="item">
+      <span class="label">الربح/الخسارة</span>
+      <span class="value positive" id="totalPnL">0.00</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 1: FILTER & BOT ===== -->
+<div class="page active" id="page-filter">
+  <div class="filter-header">
+    <h2><span class="icon">🤖</span> بوت الاستراتيجيات — فلتر الأسهم الجاهزة</h2>
+    <div class="btn-group">
+      <button class="btn btn-primary btn-sm" onclick="runFilter()">⚡ تشغيل الفلتر</button>
+      <button class="btn btn-outline btn-sm" onclick="clearFilter()">🔄 إعادة ضبط</button>
+    </div>
+  </div>
+
+  <!-- Strategy Selection Cards -->
+  <div class="strategy-cards" id="strategyCards">
+    <div class="strategy-card active" data-strategy="breakout" onclick="toggleStrategy(this)">
+      <div class="s-icon">🚀</div>
+      <div class="s-name">اختراق مقاومة</div>
+      <div class="s-desc">السهم كسر مقاومة رئيسية بفوليوم عالي</div>
+      <span class="s-count" id="count-breakout">0</span>
+    </div>
+    <div class="strategy-card" data-strategy="accumulation" onclick="toggleStrategy(this)">
+      <div class="s-icon">🏗️</div>
+      <div class="s-name">تجميع</div>
+      <div class="s-desc">حركة عرضية مع زيادة فوليوم تدل على دخول كبار</div>
+      <span class="s-count" id="count-accumulation">0</span>
+    </div>
+    <div class="strategy-card" data-strategy="wave" onclick="toggleStrategy(this)">
+      <div class="s-icon">🌊</div>
+      <div class="s-name">موجة صاعدة</div>
+      <div class="s-desc">ترند صاعد واضح مع قيعان أعلى وقمم أعلى</div>
+      <span class="s-count" id="count-wave">0</span>
+    </div>
+    <div class="strategy-card" data-strategy="elliott" onclick="toggleStrategy(this)">
+      <div class="s-icon">📐</div>
+      <div class="s-name">موجات إليوت</div>
+      <div class="s-desc">السهم في موجة 3 أو 5 دافعة</div>
+      <span class="s-count" id="count-elliott">0</span>
+    </div>
+    <div class="strategy-card" data-strategy="triangle" onclick="toggleStrategy(this)">
+      <div class="s-icon">🔺</div>
+      <div class="s-name">مثلثات</div>
+      <div class="s-desc">نموذج مثلث متماثل/صاعد قرب الكسر</div>
+      <span class="s-count" id="count-triangle">0</span>
+    </div>
+    <div class="strategy-card" data-strategy="super" onclick="toggleStrategy(this)">
+      <div class="s-icon">💎</div>
+      <div class="s-name">سوبر ترند</div>
+      <div class="s-desc">إشارة شراء سوبر ترند مع تأكيد MACD</div>
+      <span class="s-count" id="count-super">0</span>
+    </div>
+    <div class="strategy-card" data-strategy="cuphandle" onclick="toggleStrategy(this)">
+      <div class="s-icon">☕</div>
+      <div class="s-name">كوب وعروة</div>
+      <div class="s-desc">نموذج Cup & Handle مكتمل أو قارب</div>
+      <span class="s-count" id="count-cuphandle">0</span>
+    </div>
+    <div class="strategy-card" data-strategy="golden" onclick="toggleStrategy(this)">
+      <div class="s-icon">✨</div>
+      <div class="s-name">التقاطع الذهبي</div>
+      <div class="s-desc">MA50 يتقاطع فوق MA200</div>
+      <span class="s-count" id="count-golden">0</span>
+    </div>
+  </div>
+
+  <!-- Add Stock Form -->
+  <div class="add-stock-section">
+    <h3>➕ إضافة سهم للفلتر</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>رمز السهم</label>
+        <input type="text" id="stockSymbol" placeholder="مثال: 2222">
+      </div>
+      <div class="form-group">
+        <label>اسم الشركة</label>
+        <input type="text" id="stockName" placeholder="مثال: أرامكو">
+      </div>
+      <div class="form-group">
+        <label>سعر الشاشة (ر.س)</label>
+        <input type="number" id="stockPrice" placeholder="0.00" step="0.01">
+      </div>
+      <div class="form-group">
+        <label>التغيير %</label>
+        <input type="number" id="stockChange" placeholder="0.00" step="0.01">
+      </div>
+      <div class="form-group">
+        <label>القطاع</label>
+        <select id="stockSector">
+          <option value="بنوك">بنوك</option>
+          <option value="بتروكيماويات">بتروكيماويات</option>
+          <option value="أسمنت">أسمنت</option>
+          <option value="تأمين">تأمين</option>
+          <option value="اتصالات">اتصالات</option>
+          <option value="تجزئة">تجزئة</option>
+          <option value="طاقة">طاقة</option>
+          <option value="عقار">عقار</option>
+          <option value="غذاء">غذاء</option>
+          <option value="صناعة">صناعة</option>
+          <option value="أخرى">أخرى</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>الاستراتيجية المتحققة</label>
+        <select id="stockStrategy">
+          <option value="breakout">اختراق مقاومة 🚀</option>
+          <option value="accumulation">تجميع 🏗️</option>
+          <option value="wave">موجة صاعدة 🌊</option>
+          <option value="elliott">موجات إليوت 📐</option>
+          <option value="triangle">مثلثات 🔺</option>
+          <option value="super">سوبر ترند 💎</option>
+          <option value="cuphandle">كوب وعروة ☕</option>
+          <option value="golden">التقاطع الذهبي ✨</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>الدعم (ر.س)</label>
+        <input type="number" id="stockSupport" placeholder="0.00" step="0.01">
+      </div>
+      <div class="form-group">
+        <label>المقاومة (ر.س)</label>
+        <input type="number" id="stockResistance" placeholder="0.00" step="0.01">
+      </div>
+      <div class="form-group">
+        <label>الهدف 1 (ر.س)</label>
+        <input type="number" id="stockTarget1" placeholder="0.00" step="0.01">
+      </div>
+      <div class="form-group">
+        <label>الهدف 2 (ر.س)</label>
+        <input type="number" id="stockTarget2" placeholder="0.00" step="0.01">
+      </div>
+      <div class="form-group">
+        <label>وقف الخسارة (ر.س)</label>
+        <input type="number" id="stockStopLoss" placeholder="0.00" step="0.01">
+      </div>
+      <div class="form-group">
+        <label>الفوليوم</label>
+        <input type="number" id="stockVolume" placeholder="0" step="1">
+      </div>
+      <div class="form-group">
+        <label>RSI</label>
+        <input type="number" id="stockRSI" placeholder="50" step="0.1" min="0" max="100">
+      </div>
+      <div class="form-group">
+        <label>MACD إشارة</label>
+        <select id="stockMACD">
+          <option value="bullish">صاعد ↑</option>
+          <option value="bearish">هابط ↓</option>
+          <option value="neutral">محايد ●</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>MA200 موقع</label>
+        <select id="stockMA200">
+          <option value="above">فوق المتوسط ✅</option>
+          <option value="below">تحت المتوسط ❌</option>
+          <option value="near">قريب منه ⚠️</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>سكور مركب (1-100)</label>
+        <input type="number" id="stockScore" placeholder="75" step="1" min="1" max="100">
+      </div>
+    </div>
+    <!-- Fundamental fields -->
+    <h3 style="margin-top:20px;">📈 بيانات أساسية (اختياري)</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>P/E</label>
+        <input type="number" id="stockPE" placeholder="0" step="0.1">
+      </div>
+      <div class="form-group">
+        <label>P/S</label>
+        <input type="number" id="stockPS" placeholder="0" step="0.1">
+      </div>
+      <div class="form-group">
+        <label>EV/EBITDA</label>
+        <input type="number" id="stockEVEBITDA" placeholder="0" step="0.1">
+      </div>
+      <div class="form-group">
+        <label>ROE %</label>
+        <input type="number" id="stockROE" placeholder="0" step="0.1">
+      </div>
+      <div class="form-group">
+        <label>هامش صافي %</label>
+        <input type="number" id="stockNetMargin" placeholder="0" step="0.1">
+      </div>
+      <div class="form-group">
+        <label>نمو الإيرادات %</label>
+        <input type="number" id="stockRevGrowth" placeholder="0" step="0.1">
+      </div>
+      <div class="form-group">
+        <label>الدين/حقوق الملكية</label>
+        <input type="number" id="stockDE" placeholder="0" step="0.01">
+      </div>
+      <div class="form-group">
+        <label>عائد التوزيعات %</label>
+        <input type="number" id="stockDivYield" placeholder="0" step="0.1">
+      </div>
+    </div>
+    <div style="margin-top: 16px; display: flex; gap: 8px;">
+      <button class="btn btn-success" onclick="addStock()">➕ إضافة السهم</button>
+      <button class="btn btn-outline btn-sm" onclick="addSampleData()">📋 بيانات تجريبية</button>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div class="results-section">
+    <div id="filterResults"></div>
+  </div>
+</div>
+
+<!-- ===== PAGE 2: PORTFOLIO ===== -->
+<div class="page" id="page-portfolio">
+  <div class="filter-header">
+    <h2><span class="icon">💼</span> محفظتي — سجل الصفقات</h2>
+    <button class="btn btn-primary btn-sm" onclick="showAddTradeForm()">➕ إضافة صفقة</button>
+  </div>
+
+  <div class="portfolio-cards">
+    <div class="port-stat-card total-val">
+      <div class="ps-label">إجمالي قيمة المحفظة</div>
+      <div class="ps-value" id="portTotalValue">0.00 ر.س</div>
+    </div>
+    <div class="port-stat-card total-pnl">
+      <div class="ps-label">إجمالي الربح/الخسارة</div>
+      <div class="ps-value" id="portTotalPnL">0.00 ر.س</div>
+      <div class="ps-sub" id="portTotalPnLPct">0.00%</div>
+    </div>
+    <div class="port-stat-card day-change">
+      <div class="ps-label">عدد الصفقات</div>
+      <div class="ps-value" id="portTradeCount">0</div>
+    </div>
+  </div>
+
+  <!-- Add Trade Form (hidden initially) -->
+  <div class="add-stock-section" id="addTradeForm" style="display:none;">
+    <h3>➕ تسجيل صفقة</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>رمز السهم</label>
+        <input type="text" id="tradeSymbol" placeholder="2222">
+      </div>
+      <div class="form-group">
+        <label>اسم السهم</label>
+        <input type="text" id="tradeName" placeholder="أرامكو">
+      </div>
+      <div class="form-group">
+        <label>نوع العملية</label>
+        <select id="tradeType">
+          <option value="buy">شراء 🟢</option>
+          <option value="sell">بيع 🔴</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>سعر التنفيذ (ر.س)</label>
+        <input type="number" id="tradePrice" placeholder="0.00" step="0.01">
+      </div>
+      <div class="form-group">
+        <label>الكمية</label>
+        <input type="number" id="tradeQty" placeholder="0" step="1">
+      </div>
+      <div class="form-group">
+        <label>التاريخ</label>
+        <input type="date" id="tradeDate">
+      </div>
+      <div class="form-group">
+        <label>السعر الحالي (ر.س)</label>
+        <input type="number" id="tradeCurrentPrice" placeholder="0.00" step="0.01">
+      </div>
+      <div class="form-group">
+        <label>ملاحظات</label>
+        <input type="text" id="tradeNotes" placeholder="سبب الدخول...">
+      </div>
+    </div>
+    <div style="margin-top: 16px; display: flex; gap: 8px;">
+      <button class="btn btn-success" onclick="addTrade()">✅ تسجيل</button>
+      <button class="btn btn-outline btn-sm" onclick="hideTradeForm()">إلغاء</button>
+    </div>
+  </div>
+
+  <div class="results-section">
+    <div id="portfolioTable"></div>
+  </div>
+</div>
+
+<!-- ===== PAGE 3: SCORING ===== -->
+<div class="page" id="page-scoring">
+  <div class="filter-header">
+    <h2><span class="icon">📊</span> نظام التقييم المركب — أفضل 10 أسهم</h2>
+    <button class="btn btn-primary btn-sm" onclick="calculateScores()">⚡ حساب التقييم</button>
+  </div>
+  <div id="scoringResults"></div>
+</div>
+
+<!-- ===== PAGE 4: WATCHLIST ===== -->
+<div class="page" id="page-watchlist">
+  <div class="filter-header">
+    <h2><span class="icon">⭐</span> قائمة المراقبة</h2>
+  </div>
+  <div id="watchlistContent"></div>
+</div>
+
+<!-- ===== STOCK DETAIL MODAL ===== -->
+<div class="modal-overlay" id="stockModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 id="modalTitle">
+        <span class="ticker-cell" id="modalTicker"></span>
+        <span id="modalName"></span>
+      </h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <!-- Valuation Summary Box -->
+      <div class="valuation-box" id="modalValuationBox"></div>
+
+      <!-- Analysis Tabs -->
+      <div class="analysis-tabs">
+        <button class="analysis-tab active" onclick="showAnalysis('overview')">📋 نظرة عامة</button>
+        <button class="analysis-tab" onclick="showAnalysis('technical')">📈 تحليل فني</button>
+        <button class="analysis-tab" onclick="showAnalysis('fundamental')">📊 تحليل أساسي</button>
+        <button class="analysis-tab" onclick="showAnalysis('risk')">⚠️ المخاطر</button>
+        <button class="analysis-tab" onclick="showAnalysis('trade')">🎯 خطة الصفقة</button>
+      </div>
+
+      <!-- Overview Panel -->
+      <div class="analysis-panel active" id="panel-overview">
+        <div id="overviewContent"></div>
+      </div>
+
+      <!-- Technical Panel -->
+      <div class="analysis-panel" id="panel-technical">
+        <div id="technicalContent"></div>
+      </div>
+
+      <!-- Fundamental Panel -->
+      <div class="analysis-panel" id="panel-fundamental">
+        <div id="fundamentalContent"></div>
+      </div>
+
+      <!-- Risk Panel -->
+      <div class="analysis-panel" id="panel-risk">
+        <div id="riskContent"></div>
+      </div>
+
+      <!-- Trade Plan Panel -->
+      <div class="analysis-panel" id="panel-trade">
+        <div id="tradeContent"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ========== DATA STORE ==========
+let stocks = JSON.parse(localStorage.getItem('saudiPro_stocks') || '[]');
+let trades = JSON.parse(localStorage.getItem('saudiPro_trades') || '[]');
+let watchlist = JSON.parse(localStorage.getItem('saudiPro_watchlist') || '[]');
+
+function saveData() {
+  localStorage.setItem('saudiPro_stocks', JSON.stringify(stocks));
+  localStorage.setItem('saudiPro_trades', JSON.stringify(trades));
+  localStorage.setItem('saudiPro_watchlist', JSON.stringify(watchlist));
+}
+
+// ========== NAVIGATION ==========
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  event.target.classList.add('active');
+  if (page === 'portfolio') renderPortfolio();
+  if (page === 'scoring') calculateScores();
+  if (page === 'watchlist') renderWatchlist();
+  if (page === 'filter') renderFilterResults();
+}
+
+// ========== STRATEGY TOGGLE ==========
+function toggleStrategy(el) {
+  el.classList.toggle('active');
+  renderFilterResults();
+}
+
+function getActiveStrategies() {
+  return [...document.querySelectorAll('.strategy-card.active')].map(c => c.dataset.strategy);
+}
+
+// ========== ADD STOCK ==========
+function addStock() {
+  const symbol = document.getElementById('stockSymbol').value.trim();
+  const name = document.getElementById('stockName').value.trim();
+  if (!symbol || !name) { alert('أدخل رمز واسم السهم'); return; }
+
+  const stock = {
+    id: Date.now(),
+    symbol, name,
+    price: parseFloat(document.getElementById('stockPrice').value) || 0,
+    change: parseFloat(document.getElementById('stockChange').value) || 0,
+    sector: document.getElementById('stockSector').value,
+    strategy: document.getElementById('stockStrategy').value,
+    support: parseFloat(document.getElementById('stockSupport').value) || 0,
+    resistance: parseFloat(document.getElementById('stockResistance').value) || 0,
+    target1: parseFloat(document.getElementById('stockTarget1').value) || 0,
+    target2: parseFloat(document.getElementById('stockTarget2').value) || 0,
+    stopLoss: parseFloat(document.getElementById('stockStopLoss').value) || 0,
+    volume: parseInt(document.getElementById('stockVolume').value) || 0,
+    rsi: parseFloat(document.getElementById('stockRSI').value) || 50,
+    macd: document.getElementById('stockMACD').value,
+    ma200: document.getElementById('stockMA200').value,
+    score: parseInt(document.getElementById('stockScore').value) || 50,
+    pe: parseFloat(document.getElementById('stockPE').value) || 0,
+    ps: parseFloat(document.getElementById('stockPS').value) || 0,
+    evEbitda: parseFloat(document.getElementById('stockEVEBITDA').value) || 0,
+    roe: parseFloat(document.getElementById('stockROE').value) || 0,
+    netMargin: parseFloat(document.getElementById('stockNetMargin').value) || 0,
+    revGrowth: parseFloat(document.getElementById('stockRevGrowth').value) || 0,
+    de: parseFloat(document.getElementById('stockDE').value) || 0,
+    divYield: parseFloat(document.getElementById('stockDivYield').value) || 0,
+    dateAdded: new Date().toISOString()
+  };
+
+  stocks.push(stock);
+  saveData();
+  clearForm();
+  renderFilterResults();
+  updateStrategyCounts();
+}
+
+function clearForm() {
+  ['stockSymbol','stockName','stockPrice','stockChange','stockSupport','stockResistance',
+   'stockTarget1','stockTarget2','stockStopLoss','stockVolume','stockRSI','stockScore',
+   'stockPE','stockPS','stockEVEBITDA','stockROE','stockNetMargin','stockRevGrowth','stockDE','stockDivYield'
+  ].forEach(id => document.getElementById(id).value = '');
+}
+
+function deleteStock(id) {
+  stocks = stocks.filter(s => s.id !== id);
+  saveData();
+  renderFilterResults();
+  updateStrategyCounts();
+}
+
+// ========== SAMPLE DATA ==========
+function addSampleData() {
+  const samples = [
+    { symbol:'2222', name:'أرامكو', price:28.50, change:1.2, sector:'طاقة', strategy:'wave', support:27.80, resistance:29.50, target1:30.00, target2:32.00, stopLoss:27.00, volume:15000000, rsi:58, macd:'bullish', ma200:'above', score:82, pe:16.5, ps:5.2, evEbitda:8.1, roe:28, netMargin:22, revGrowth:5, de:0.15, divYield:6.2 },
+    { symbol:'1180', name:'الأهلي', price:37.20, change:2.5, sector:'بنوك', strategy:'breakout', support:36.00, resistance:38.50, target1:40.00, target2:42.00, stopLoss:35.00, volume:8000000, rsi:64, macd:'bullish', ma200:'above', score:88, pe:12.8, ps:4.1, evEbitda:0, roe:18, netMargin:35, revGrowth:12, de:0, divYield:3.5 },
+    { symbol:'2010', name:'سابك', price:72.50, change:-0.8, sector:'بتروكيماويات', strategy:'accumulation', support:70.00, resistance:75.00, target1:78.00, target2:82.00, stopLoss:68.50, volume:5000000, rsi:45, macd:'neutral', ma200:'near', score:65, pe:22.3, ps:1.8, evEbitda:12.5, roe:10, netMargin:8, revGrowth:-3, de:0.45, divYield:4.1 },
+    { symbol:'7010', name:'STC', price:46.80, change:0.5, sector:'اتصالات', strategy:'triangle', support:45.50, resistance:48.00, target1:50.00, target2:53.00, stopLoss:44.50, volume:6500000, rsi:52, macd:'bullish', ma200:'above', score:74, pe:18.2, ps:2.9, evEbitda:9.8, roe:22, netMargin:15, revGrowth:7, de:0.8, divYield:4.5 },
+    { symbol:'2350', name:'كيان', price:11.20, change:3.8, sector:'بتروكيماويات', strategy:'golden', support:10.50, resistance:12.00, target1:13.00, target2:14.50, stopLoss:10.00, volume:12000000, rsi:68, macd:'bullish', ma200:'above', score:79, pe:25.1, ps:0.9, evEbitda:15.2, roe:6, netMargin:5, revGrowth:15, de:0.6, divYield:2.0 },
+    { symbol:'1120', name:'الراجحي', price:95.50, change:1.8, sector:'بنوك', strategy:'elliott', support:93.00, resistance:98.00, target1:100.00, target2:105.00, stopLoss:91.00, volume:9000000, rsi:62, macd:'bullish', ma200:'above', score:91, pe:14.5, ps:7.8, evEbitda:0, roe:25, netMargin:42, revGrowth:18, de:0, divYield:2.8 },
+    { symbol:'4200', name:'الدريس', price:68.00, change:0.3, sector:'طاقة', strategy:'cuphandle', support:66.00, resistance:70.00, target1:73.00, target2:78.00, stopLoss:64.50, volume:800000, rsi:55, macd:'neutral', ma200:'above', score:71, pe:11.2, ps:0.6, evEbitda:6.5, roe:32, netMargin:4, revGrowth:8, de:0.3, divYield:5.5 },
+    { symbol:'2060', name:'التصنيع', price:15.80, change:-1.2, sector:'بتروكيماويات', strategy:'super', support:15.00, resistance:16.50, target1:17.50, target2:19.00, stopLoss:14.50, volume:3500000, rsi:42, macd:'bearish', ma200:'below', score:48, pe:35.2, ps:1.2, evEbitda:18.4, roe:4, netMargin:3, revGrowth:-8, de:1.1, divYield:1.5 },
+    { symbol:'4030', name:'البحري', price:32.40, change:2.1, sector:'صناعة', strategy:'breakout', support:31.00, resistance:33.50, target1:35.00, target2:37.50, stopLoss:30.00, volume:4200000, rsi:66, macd:'bullish', ma200:'above', score:83, pe:9.8, ps:2.3, evEbitda:7.2, roe:20, netMargin:18, revGrowth:22, de:0.55, divYield:3.8 },
+    { symbol:'4011', name:'لازوردي', price:22.60, change:0.9, sector:'تجزئة', strategy:'wave', support:21.50, resistance:23.50, target1:25.00, target2:27.00, stopLoss:20.80, volume:1500000, rsi:56, macd:'bullish', ma200:'near', score:67, pe:19.5, ps:1.1, evEbitda:11.3, roe:12, netMargin:6, revGrowth:10, de:0.4, divYield:2.2 },
+  ];
+
+  samples.forEach(s => {
+    s.id = Date.now() + Math.random() * 1000;
+    s.dateAdded = new Date().toISOString();
+  });
+
+  stocks = [...stocks, ...samples];
+  saveData();
+  renderFilterResults();
+  updateStrategyCounts();
+}
+
+// ========== STRATEGY LABELS ==========
+const strategyLabels = {
+  breakout: { name: 'اختراق مقاومة', icon: '🚀', badge: 'badge-breakout' },
+  accumulation: { name: 'تجميع', icon: '🏗️', badge: 'badge-accumulation' },
+  wave: { name: 'موجة صاعدة', icon: '🌊', badge: 'badge-wave' },
+  elliott: { name: 'موجات إليوت', icon: '📐', badge: 'badge-elliott' },
+  triangle: { name: 'مثلثات', icon: '🔺', badge: 'badge-triangle' },
+  super: { name: 'سوبر ترند', icon: '💎', badge: 'badge-super' },
+  cuphandle: { name: 'كوب وعروة', icon: '☕', badge: 'badge-wave' },
+  golden: { name: 'التقاطع الذهبي', icon: '✨', badge: 'badge-accumulation' }
+};
+
+const macdLabels = { bullish: '↑ صاعد', bearish: '↓ هابط', neutral: '● محايد' };
+const macdColors = { bullish: 'change-positive', bearish: 'change-negative', neutral: '' };
+const ma200Labels = { above: '✅ فوق', below: '❌ تحت', near: '⚠️ قريب' };
+
+function getScoreClass(s) { return s >= 75 ? 'score-high' : s >= 50 ? 'score-medium' : 'score-low'; }
+
+// ========== RENDER FILTER RESULTS ==========
+function renderFilterResults() {
+  const active = getActiveStrategies();
+  let filtered = stocks;
+  if (active.length > 0) {
+    filtered = stocks.filter(s => active.includes(s.strategy));
+  }
+  filtered.sort((a, b) => b.score - a.score);
+
+  const container = document.getElementById('filterResults');
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="es-icon">🔍</div><div class="es-text">لا توجد أسهم — أضف أسهم أو حمّل البيانات التجريبية</div><div class="es-sub">اختر الاستراتيجيات أعلاه لفلترة النتائج</div></div>`;
+    return;
+  }
+
+  let html = `<div class="results-table-wrapper"><table>
+    <thead><tr>
+      <th>#</th><th>الرمز</th><th>الشركة</th><th>القطاع</th><th>السعر</th><th>التغيير%</th>
+      <th>الاستراتيجية</th><th>الدعم</th><th>المقاومة</th><th>الهدف 1</th><th>الهدف 2</th>
+      <th>وقف الخسارة</th><th>RSI</th><th>MACD</th><th>MA200</th><th>السكور</th><th>إجراءات</th>
+    </tr></thead><tbody>`;
+
+  filtered.forEach((s, i) => {
+    const sl = strategyLabels[s.strategy] || {};
+    const sc = getScoreClass(s.score);
+    html += `<tr class="clickable" ondblclick="openStockDetail(${s.id})">
+      <td>${i+1}</td>
+      <td class="ticker-cell">${s.symbol}</td>
+      <td>${s.name}</td>
+      <td>${s.sector}</td>
+      <td class="price-cell">${s.price.toFixed(2)}</td>
+      <td class="${s.change>=0?'change-positive':'change-negative'}">${s.change>=0?'+':''}${s.change.toFixed(2)}%</td>
+      <td><span class="strategy-badge ${sl.badge}">${sl.icon} ${sl.name}</span></td>
+      <td class="price-cell">${s.support.toFixed(2)}</td>
+      <td class="price-cell">${s.resistance.toFixed(2)}</td>
+      <td class="price-cell change-positive">${s.target1.toFixed(2)}</td>
+      <td class="price-cell change-positive">${s.target2.toFixed(2)}</td>
+      <td class="price-cell change-negative">${s.stopLoss.toFixed(2)}</td>
+      <td>${s.rsi.toFixed(1)}</td>
+      <td class="${macdColors[s.macd]}">${macdLabels[s.macd]}</td>
+      <td>${ma200Labels[s.ma200]}</td>
+      <td><span class="${sc}">${s.score}<span class="score-bar"><span class="score-bar-fill" style="width:${s.score}%"></span></span></span></td>
+      <td>
+        <button class="btn btn-sm btn-outline" onclick="event.stopPropagation();openStockDetail(${s.id})" title="تحليل">📋</button>
+        <button class="btn btn-sm btn-outline" onclick="event.stopPropagation();addToWatchlist(${s.id})" title="مراقبة">⭐</button>
+        <button class="btn btn-sm btn-outline" style="color:var(--accent-red)" onclick="event.stopPropagation();deleteStock(${s.id})" title="حذف">🗑️</button>
+      </td>
+    </tr>`;
+  });
+
+  html += '</tbody></table></div>';
+  html += `<div style="margin-top:12px;font-size:12px;color:var(--text-muted);">💡 انقر مرتين على السهم لفتح التحليل الكامل | إجمالي: ${filtered.length} سهم</div>`;
+  container.innerHTML = html;
+}
+
+function updateStrategyCounts() {
+  Object.keys(strategyLabels).forEach(key => {
+    const count = stocks.filter(s => s.strategy === key).length;
+    const el = document.getElementById('count-' + key);
+    if (el) el.textContent = count;
+  });
+}
+
+function runFilter() { renderFilterResults(); }
+function clearFilter() {
+  document.querySelectorAll('.strategy-card').forEach(c => c.classList.remove('active'));
+  renderFilterResults();
+}
+
+// ========== WATCHLIST ==========
+function addToWatchlist(id) {
+  if (!watchlist.includes(id)) {
+    watchlist.push(id);
+    saveData();
+    alert('✅ تمت الإضافة لقائمة المراقبة');
+  }
+}
+
+function renderWatchlist() {
+  const container = document.getElementById('watchlistContent');
+  const wStocks = stocks.filter(s => watchlist.includes(s.id));
+  if (wStocks.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="es-icon">⭐</div><div class="es-text">قائمة المراقبة فارغة</div><div class="es-sub">أضف أسهم من صفحة الفلتر بالضغط على ⭐</div></div>`;
+    return;
+  }
+  let html = `<div class="results-table-wrapper"><table><thead><tr>
+    <th>الرمز</th><th>الشركة</th><th>السعر</th><th>التغيير%</th><th>الاستراتيجية</th><th>السكور</th><th>إجراء</th>
+  </tr></thead><tbody>`;
+  wStocks.forEach(s => {
+    const sl = strategyLabels[s.strategy] || {};
+    html += `<tr class="clickable" ondblclick="openStockDetail(${s.id})">
+      <td class="ticker-cell">${s.symbol}</td><td>${s.name}</td>
+      <td class="price-cell">${s.price.toFixed(2)}</td>
+      <td class="${s.change>=0?'change-positive':'change-negative'}">${s.change>=0?'+':''}${s.change.toFixed(2)}%</td>
+      <td><span class="strategy-badge ${sl.badge}">${sl.icon} ${sl.name}</span></td>
+      <td>${s.score}</td>
+      <td><button class="btn btn-sm btn-outline" style="color:var(--accent-red)" onclick="event.stopPropagation();removeFromWatchlist(${s.id})">❌</button></td>
+    </tr>`;
+  });
+  html += '</tbody></table></div>';
+  container.innerHTML = html;
+}
+
+function removeFromWatchlist(id) {
+  watchlist = watchlist.filter(w => w !== id);
+  saveData();
+  renderWatchlist();
+}
+
+// ========== PORTFOLIO ==========
+function showAddTradeForm() { document.getElementById('addTradeForm').style.display = 'block'; }
+function hideTradeForm() { document.getElementById('addTradeForm').style.display = 'none'; }
+
+function addTrade() {
+  const trade = {
+    id: Date.now(),
+    symbol: document.getElementById('tradeSymbol').value.trim(),
+    name: document.getElementById('tradeName').value.trim(),
+    type: document.getElementById('tradeType').value,
+    price: parseFloat(document.getElementById('tradePrice').value) || 0,
+    qty: parseInt(document.getElementById('tradeQty').value) || 0,
+    date: document.getElementById('tradeDate').value,
+    currentPrice: parseFloat(document.getElementById('tradeCurrentPrice').value) || 0,
+    notes: document.getElementById('tradeNotes').value.trim()
+  };
+  if (!trade.symbol || !trade.price || !trade.qty) { alert('أكمل البيانات المطلوبة'); return; }
+  trades.push(trade);
+  saveData();
+  hideTradeForm();
+  renderPortfolio();
+}
+
+function deleteTrade(id) {
+  trades = trades.filter(t => t.id !== id);
+  saveData();
+  renderPortfolio();
+}
+
+function renderPortfolio() {
+  let totalValue = 0, totalCost = 0, count = trades.length;
+  trades.forEach(t => {
+    if (t.type === 'buy') {
+      totalCost += t.price * t.qty;
+      totalValue += (t.currentPrice || t.price) * t.qty;
+    }
+  });
+  const pnl = totalValue - totalCost;
+  const pnlPct = totalCost > 0 ? (pnl / totalCost * 100) : 0;
+
+  document.getElementById('portTotalValue').textContent = totalValue.toLocaleString('ar-SA', {minimumFractionDigits:2}) + ' ر.س';
+  document.getElementById('portTotalPnL').textContent = (pnl >= 0 ? '+' : '') + pnl.toLocaleString('ar-SA', {minimumFractionDigits:2}) + ' ر.س';
+  document.getElementById('portTotalPnL').className = 'ps-value ' + (pnl >= 0 ? 'change-positive' : 'change-negative');
+  document.getElementById('portTotalPnLPct').textContent = (pnlPct >= 0 ? '+' : '') + pnlPct.toFixed(2) + '%';
+  document.getElementById('portTotalPnLPct').className = 'ps-sub ' + (pnlPct >= 0 ? 'change-positive' : 'change-negative');
+  document.getElementById('portTradeCount').textContent = count;
+
+  // Update top bar
+  document.getElementById('totalPortValue').textContent = totalValue.toLocaleString('ar-SA', {minimumFractionDigits:2});
+  document.getElementById('totalPnL').textContent = (pnl >= 0 ? '+' : '') + pnl.toLocaleString('ar-SA', {minimumFractionDigits:2});
+  document.getElementById('totalPnL').className = 'value ' + (pnl >= 0 ? 'positive' : 'negative');
+
+  const container = document.getElementById('portfolioTable');
+  if (trades.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="es-icon">💼</div><div class="es-text">لا توجد صفقات مسجلة</div></div>`;
+    return;
+  }
+  let html = `<div class="results-table-wrapper"><table><thead><tr>
+    <th>التاريخ</th><th>الرمز</th><th>السهم</th><th>النوع</th><th>سعر التنفيذ</th><th>الكمية</th>
+    <th>التكلفة</th><th>السعر الحالي</th><th>القيمة الحالية</th><th>الربح/الخسارة</th><th>%</th><th>ملاحظات</th><th>حذف</th>
+  </tr></thead><tbody>`;
+
+  trades.forEach(t => {
+    const cost = t.price * t.qty;
+    const val = (t.currentPrice || t.price) * t.qty;
+    const pl = t.type === 'buy' ? val - cost : cost - val;
+    const plPct = cost > 0 ? (pl / cost * 100) : 0;
+    html += `<tr>
+      <td>${t.date || '-'}</td>
+      <td class="ticker-cell">${t.symbol}</td>
+      <td>${t.name}</td>
+      <td><span class="strategy-badge ${t.type==='buy'?'badge-breakout':'badge-wave'}">${t.type==='buy'?'🟢 شراء':'🔴 بيع'}</span></td>
+      <td class="price-cell">${t.price.toFixed(2)}</td>
+      <td>${t.qty.toLocaleString()}</td>
+      <td class="price-cell">${cost.toLocaleString('ar-SA',{minimumFractionDigits:2})}</td>
+      <td class="price-cell">${(t.currentPrice||0).toFixed(2)}</td>
+      <td class="price-cell">${val.toLocaleString('ar-SA',{minimumFractionDigits:2})}</td>
+      <td class="${pl>=0?'change-positive':'change-negative'}">${pl>=0?'+':''}${pl.toLocaleString('ar-SA',{minimumFractionDigits:2})}</td>
+      <td class="${plPct>=0?'change-positive':'change-negative'}">${plPct>=0?'+':''}${plPct.toFixed(2)}%</td>
+      <td style="max-width:120px;overflow:hidden;text-overflow:ellipsis">${t.notes||'-'}</td>
+      <td><button class="btn btn-sm btn-outline" style="color:var(--accent-red)" onclick="deleteTrade(${t.id})">🗑️</button></td>
+    </tr>`;
+  });
+  html += '</tbody></table></div>';
+  container.innerHTML = html;
+}
+
+// ========== SCORING SYSTEM ==========
+function calculateScores() {
+  const container = document.getElementById('scoringResults');
+  if (stocks.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="es-icon">📊</div><div class="es-text">أضف أسهم أولاً لحساب التقييم المركب</div></div>`;
+    return;
+  }
+
+  // Calculate composite scores
+  const scored = stocks.map(s => {
+    let valueScore = 0, qualityScore = 0, momentumScore = 0, growthScore = 0;
+
+    // Value factors
+    if (s.pe > 0 && s.pe < 15) valueScore += 30;
+    else if (s.pe > 0 && s.pe < 20) valueScore += 20;
+    else if (s.pe > 0 && s.pe < 30) valueScore += 10;
+    if (s.evEbitda > 0 && s.evEbitda < 10) valueScore += 20;
+    else if (s.evEbitda > 0 && s.evEbitda < 15) valueScore += 10;
+
+    // Quality factors
+    if (s.roe > 20) qualityScore += 30;
+    else if (s.roe > 15) qualityScore += 20;
+    else if (s.roe > 10) qualityScore += 10;
+    if (s.netMargin > 20) qualityScore += 20;
+    else if (s.netMargin > 10) qualityScore += 15;
+    if (s.de < 0.5) qualityScore += 15;
+    else if (s.de < 1) qualityScore += 8;
+
+    // Momentum factors
+    if (s.ma200 === 'above') momentumScore += 25;
+    if (s.macd === 'bullish') momentumScore += 20;
+    if (s.rsi > 40 && s.rsi < 70) momentumScore += 15;
+    if (s.change > 0) momentumScore += 10;
+
+    // Growth factors
+    if (s.revGrowth > 20) growthScore += 30;
+    else if (s.revGrowth > 10) growthScore += 20;
+    else if (s.revGrowth > 5) growthScore += 10;
+
+    const composite = Math.round((valueScore * 0.25 + qualityScore * 0.3 + momentumScore * 0.25 + growthScore * 0.2) / 0.65);
+    return { ...s, valueScore, qualityScore, momentumScore, growthScore, composite: Math.min(composite, 100) };
+  });
+
+  scored.sort((a, b) => b.composite - a.composite);
+  const top10 = scored.slice(0, 10);
+
+  let html = `<div class="factor-filters">
+    <div class="factor-card"><h4>📊 معايير التقييم</h4>
+      <div class="factor-row"><span class="f-name">القيمة (25%)</span><span class="f-value">P/E, EV/EBITDA</span></div>
+      <div class="factor-row"><span class="f-name">الجودة (30%)</span><span class="f-value">ROE, هوامش, دين</span></div>
+      <div class="factor-row"><span class="f-name">الزخم (25%)</span><span class="f-value">MA200, MACD, RSI</span></div>
+      <div class="factor-row"><span class="f-name">النمو (20%)</span><span class="f-value">نمو الإيرادات</span></div>
+    </div>
+    <div class="factor-card"><h4>🏆 توزيع القطاعات</h4>`;
+  
+  const sectorCount = {};
+  top10.forEach(s => { sectorCount[s.sector] = (sectorCount[s.sector]||0) + 1; });
+  Object.entries(sectorCount).sort((a,b) => b[1]-a[1]).forEach(([sec, cnt]) => {
+    html += `<div class="factor-row"><span class="f-name">${sec}</span><span class="f-value">${cnt} أسهم</span></div>`;
+  });
+  html += `</div></div>`;
+
+  html += `<div class="results-table-wrapper"><table><thead><tr>
+    <th>#</th><th>الرمز</th><th>الشركة</th><th>القطاع</th><th>السعر</th>
+    <th>القيمة</th><th>الجودة</th><th>الزخم</th><th>النمو</th><th>المركب</th>
+  </tr></thead><tbody>`;
+
+  top10.forEach((s, i) => {
+    const sc = getScoreClass(s.composite);
+    html += `<tr class="clickable" ondblclick="openStockDetail(${s.id})">
+      <td style="font-weight:700;color:var(--accent-gold);">${i+1}</td>
+      <td class="ticker-cell">${s.symbol}</td><td>${s.name}</td><td>${s.sector}</td>
+      <td class="price-cell">${s.price.toFixed(2)}</td>
+      <td>${s.valueScore}</td><td>${s.qualityScore}</td><td>${s.momentumScore}</td><td>${s.growthScore}</td>
+      <td><strong class="${sc}">${s.composite}<span class="score-bar"><span class="score-bar-fill" style="width:${s.composite}%"></span></span></strong></td>
+    </tr>`;
+  });
+  html += '</tbody></table></div>';
+  container.innerHTML = html;
+}
+
+// ========== STOCK DETAIL MODAL ==========
+function openStockDetail(id) {
+  const stock = stocks.find(s => s.id === id);
+  if (!stock) return;
+
+  document.getElementById('modalTicker').textContent = stock.symbol;
+  document.getElementById('modalName').textContent = stock.name;
+
+  // Valuation Box
+  const vBox = document.getElementById('modalValuationBox');
+  const rr = stock.target1 > 0 && stock.stopLoss > 0 ? ((stock.target1 - stock.price) / (stock.price - stock.stopLoss)).toFixed(2) : '-';
+  vBox.innerHTML = `
+    <div class="val-item"><div class="val-label">السعر الحالي</div><div class="val-value">${stock.price.toFixed(2)}</div><div class="val-sub">ر.س</div></div>
+    <div class="val-item"><div class="val-label">التغيير</div><div class="val-value" style="color:${stock.change>=0?'var(--accent-green)':'var(--accent-red)'}">${stock.change>=0?'+':''}${stock.change.toFixed(2)}%</div></div>
+    <div class="val-item"><div class="val-label">P/E</div><div class="val-value">${stock.pe||'-'}</div></div>
+    <div class="val-item"><div class="val-label">ROE</div><div class="val-value">${stock.roe?stock.roe+'%':'-'}</div></div>
+    <div class="val-item"><div class="val-label">RSI</div><div class="val-value">${stock.rsi.toFixed(1)}</div></div>
+    <div class="val-item"><div class="val-label">السكور</div><div class="val-value" style="color:var(--accent-gold)">${stock.score}/100</div></div>
+    <div class="val-item"><div class="val-label">عائد/مخاطرة</div><div class="val-value">${rr}</div></div>
+    <div class="val-item"><div class="val-label">القطاع</div><div class="val-value" style="font-size:14px">${stock.sector}</div></div>
+  `;
+
+  // Overview
+  const sl = strategyLabels[stock.strategy] || {};
+  document.getElementById('overviewContent').innerHTML = `
+    <div class="analysis-section">
+      <h4>${sl.icon} الاستراتيجية المتحققة: ${sl.name}</h4>
+      <p>السهم <strong>${stock.name}</strong> (${stock.symbol}) يتداول حالياً عند <strong>${stock.price.toFixed(2)} ر.س</strong> بتغيير ${stock.change>=0?'إيجابي':'سلبي'} بنسبة ${stock.change.toFixed(2)}%. القطاع: ${stock.sector}.</p>
+    </div>
+    <div class="analysis-section">
+      <h4>📊 مستويات السعر الرئيسية</h4>
+      <div class="analysis-grid">
+        <div class="metric-card"><div class="m-label">الدعم</div><div class="m-value" style="color:var(--accent-green)">${stock.support.toFixed(2)}</div></div>
+        <div class="metric-card"><div class="m-label">المقاومة</div><div class="m-value" style="color:var(--accent-red)">${stock.resistance.toFixed(2)}</div></div>
+        <div class="metric-card"><div class="m-label">الهدف الأول</div><div class="m-value" style="color:var(--accent-green)">${stock.target1.toFixed(2)}</div><div class="m-detail">+${((stock.target1-stock.price)/stock.price*100).toFixed(1)}%</div></div>
+        <div class="metric-card"><div class="m-label">الهدف الثاني</div><div class="m-value" style="color:var(--accent-green)">${stock.target2.toFixed(2)}</div><div class="m-detail">+${((stock.target2-stock.price)/stock.price*100).toFixed(1)}%</div></div>
+        <div class="metric-card"><div class="m-label">وقف الخسارة</div><div class="m-value" style="color:var(--accent-red)">${stock.stopLoss.toFixed(2)}</div><div class="m-detail">${((stock.stopLoss-stock.price)/stock.price*100).toFixed(1)}%</div></div>
+        <div class="metric-card"><div class="m-label">الفوليوم</div><div class="m-value">${stock.volume.toLocaleString()}</div></div>
+      </div>
+    </div>
+    <div class="chart-container">
+      <h4 style="color:var(--accent-cyan);margin-bottom:12px;">📈 الشارت — مستويات السعر</h4>
+      <div class="chart-canvas"><canvas id="priceChart" width="1000" height="350"></canvas></div>
+    </div>
+  `;
+  setTimeout(() => drawPriceChart(stock), 100);
+
+  // Technical
+  const rsiStatus = stock.rsi > 70 ? 'تشبع شراء ⚠️' : stock.rsi < 30 ? 'تشبع بيع 🟢' : 'محايد ✅';
+  document.getElementById('technicalContent').innerHTML = `
+    <div class="analysis-section">
+      <h4>📈 المؤشرات الفنية</h4>
+      <div class="analysis-grid">
+        <div class="metric-card"><div class="m-label">RSI (14)</div><div class="m-value">${stock.rsi.toFixed(1)}</div><div class="m-detail">${rsiStatus}</div></div>
+        <div class="metric-card"><div class="m-label">MACD</div><div class="m-value ${macdColors[stock.macd]}">${macdLabels[stock.macd]}</div></div>
+        <div class="metric-card"><div class="m-label">MA200</div><div class="m-value">${ma200Labels[stock.ma200]}</div></div>
+        <div class="metric-card"><div class="m-label">الفوليوم</div><div class="m-value">${(stock.volume/1000000).toFixed(1)}M</div></div>
+      </div>
+    </div>
+    <div class="analysis-section">
+      <h4>🔍 تحليل الترند</h4>
+      <p>• <strong>الاتجاه الأساسي:</strong> ${stock.ma200==='above'?'صاعد — السعر فوق متوسط 200 يوم':'هابط أو محايد — السعر قريب أو تحت متوسط 200 يوم'}<br>
+      • <strong>الزخم:</strong> ${stock.macd==='bullish'?'إيجابي — MACD يعطي إشارة صعود':'MACD محايد أو سلبي'}<br>
+      • <strong>RSI:</strong> عند ${stock.rsi.toFixed(1)} — ${rsiStatus}<br>
+      • <strong>نسبة العائد/المخاطرة:</strong> ${rr}</p>
+    </div>
+    <div class="analysis-section">
+      <h4>📐 النماذج الفنية</h4>
+      <p>الاستراتيجية المكتشفة: <strong>${sl.icon} ${sl.name}</strong></p>
+    </div>
+  `;
+
+  // Fundamental
+  document.getElementById('fundamentalContent').innerHTML = `
+    <div class="analysis-section">
+      <h4>📊 لقطة التقييم — Goldman Sachs Style</h4>
+      <div class="analysis-grid">
+        <div class="metric-card"><div class="m-label">P/E</div><div class="m-value">${stock.pe||'-'}</div><div class="m-detail">مكرر الربحية</div></div>
+        <div class="metric-card"><div class="m-label">P/S</div><div class="m-value">${stock.ps||'-'}</div><div class="m-detail">مكرر المبيعات</div></div>
+        <div class="metric-card"><div class="m-label">EV/EBITDA</div><div class="m-value">${stock.evEbitda||'-'}</div><div class="m-detail">قيمة المنشأة</div></div>
+        <div class="metric-card"><div class="m-label">ROE</div><div class="m-value">${stock.roe?stock.roe+'%':'-'}</div><div class="m-detail">العائد على حقوق الملكية</div></div>
+        <div class="metric-card"><div class="m-label">هامش صافي</div><div class="m-value">${stock.netMargin?stock.netMargin+'%':'-'}</div><div class="m-detail">الربحية</div></div>
+        <div class="metric-card"><div class="m-label">نمو الإيرادات</div><div class="m-value" style="color:${stock.revGrowth>=0?'var(--accent-green)':'var(--accent-red)'}">${stock.revGrowth?stock.revGrowth+'%':'-'}</div></div>
+        <div class="metric-card"><div class="m-label">الدين/حقوق الملكية</div><div class="m-value">${stock.de||'-'}</div><div class="m-detail">${stock.de<0.5?'✅ منخفض':stock.de<1?'⚠️ معتدل':'🔴 مرتفع'}</div></div>
+        <div class="metric-card"><div class="m-label">عائد التوزيعات</div><div class="m-value">${stock.divYield?stock.divYield+'%':'-'}</div></div>
+      </div>
+    </div>
+    <div class="analysis-section">
+      <h4>📝 خلاصة التحليل الأساسي</h4>
+      <p>${generateFundamentalSummary(stock)}</p>
+    </div>
+  `;
+
+  // Risk
+  document.getElementById('riskContent').innerHTML = `
+    <div class="analysis-section">
+      <h4>⚠️ تقييم المخاطر — Bridgewater Style</h4>
+      <div class="analysis-grid">
+        <div class="metric-card"><div class="m-label">مخاطرة الصفقة</div><div class="m-value">${stock.stopLoss>0?((stock.price-stock.stopLoss)/stock.price*100).toFixed(1)+'%':'-'}</div><div class="m-detail">نسبة الخسارة المحتملة</div></div>
+        <div class="metric-card"><div class="m-label">الفوليوم</div><div class="m-value">${stock.volume>5000000?'✅ عالي':stock.volume>1000000?'⚠️ متوسط':'🔴 منخفض'}</div><div class="m-detail">${stock.volume.toLocaleString()}</div></div>
+        <div class="metric-card"><div class="m-label">الرافعة المالية</div><div class="m-value">${stock.de<0.5?'✅ آمن':stock.de<1?'⚠️ معتدل':'🔴 خطر'}</div><div class="m-detail">D/E: ${stock.de}</div></div>
+        <div class="metric-card"><div class="m-label">RSI مخاطرة</div><div class="m-value">${stock.rsi>70?'🔴 تشبع شراء':stock.rsi<30?'🔴 تشبع بيع':'✅ طبيعي'}</div></div>
+      </div>
+    </div>
+    <div class="analysis-section">
+      <h4>🛡️ توصيات التحوط</h4>
+      <p>• وقف خسارة صارم عند <strong style="color:var(--accent-red)">${stock.stopLoss.toFixed(2)} ر.س</strong><br>
+      • حجم المركز المقترح: لا يتجاوز <strong>5-10%</strong> من المحفظة<br>
+      • ${stock.de>0.8?'⚠️ الشركة عليها ديون مرتفعة — احذر في فترات ارتفاع الفوائد':'الشركة بوضع مالي جيد من ناحية الديون'}<br>
+      • ${stock.volume<1000000?'⚠️ سيولة منخفضة — قد تواجه صعوبة في الخروج من المركز':'سيولة كافية للدخول والخروج'}</p>
+    </div>
+  `;
+
+  // Trade Plan
+  document.getElementById('tradeContent').innerHTML = `
+    <div class="analysis-section">
+      <h4>🎯 خطة الصفقة</h4>
+      <div class="trade-plan">
+        <div class="tp-item tp-entry"><div class="tp-label">سعر الدخول</div><div class="tp-value">${stock.price.toFixed(2)}</div></div>
+        <div class="tp-item tp-stop"><div class="tp-label">وقف الخسارة</div><div class="tp-value">${stock.stopLoss.toFixed(2)}</div></div>
+        <div class="tp-item tp-target"><div class="tp-label">الهدف الأول</div><div class="tp-value">${stock.target1.toFixed(2)}</div></div>
+      </div>
+    </div>
+    <div class="analysis-section">
+      <h4>📊 حسابات الصفقة</h4>
+      <div class="analysis-grid">
+        <div class="metric-card"><div class="m-label">نسبة الربح المتوقع (هدف 1)</div><div class="m-value change-positive">+${((stock.target1-stock.price)/stock.price*100).toFixed(1)}%</div></div>
+        <div class="metric-card"><div class="m-label">نسبة الربح المتوقع (هدف 2)</div><div class="m-value change-positive">+${((stock.target2-stock.price)/stock.price*100).toFixed(1)}%</div></div>
+        <div class="metric-card"><div class="m-label">نسبة الخسارة المحتملة</div><div class="m-value change-negative">${((stock.stopLoss-stock.price)/stock.price*100).toFixed(1)}%</div></div>
+        <div class="metric-card"><div class="m-label">نسبة العائد/المخاطرة</div><div class="m-value" style="color:var(--accent-gold)">${rr}:1</div></div>
+      </div>
+    </div>
+    <div class="analysis-section">
+      <h4>📋 شروط الدخول</h4>
+      <p>✅ ${stock.ma200==='above'?'السعر فوق MA200':'⚠️ السعر ليس فوق MA200'}<br>
+      ✅ ${stock.macd==='bullish'?'MACD إيجابي':'⚠️ MACD ليس إيجابي'}<br>
+      ✅ ${stock.rsi>30&&stock.rsi<70?'RSI في النطاق الآمن':'⚠️ RSI في منطقة تشبع'}<br>
+      ✅ ${parseFloat(rr)>=2?'نسبة عائد/مخاطرة ممتازة':'⚠️ نسبة عائد/مخاطرة تحتاج تقييم'}</p>
+    </div>
+  `;
+
+  // Show modal
+  document.getElementById('stockModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+
+  // Reset to overview tab
+  showAnalysis('overview');
+}
+
+function closeModal() {
+  document.getElementById('stockModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function showAnalysis(panel) {
+  document.querySelectorAll('.analysis-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.analysis-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + panel).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Close modal on outside click
+document.getElementById('stockModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ========== CHART DRAWING ==========
+function drawPriceChart(stock) {
+  const canvas = document.getElementById('priceChart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // Background
+  ctx.fillStyle = '#0f1724';
+  ctx.fillRect(0, 0, W, H);
+
+  // Generate fake candle data around current price
+  const prices = [];
+  let p = stock.price * 0.92;
+  for (let i = 0; i < 60; i++) {
+    const o = p;
+    const c = o + (Math.random() - 0.45) * stock.price * 0.02;
+    const h = Math.max(o, c) + Math.random() * stock.price * 0.008;
+    const l = Math.min(o, c) - Math.random() * stock.price * 0.008;
+    prices.push({ o, h, l, c });
+    p = c;
+  }
+
+  const allPrices = prices.flatMap(p => [p.h, p.l]);
+  allPrices.push(stock.support, stock.resistance, stock.target1, stock.target2, stock.stopLoss);
+  const minP = Math.min(...allPrices.filter(v=>v>0)) * 0.995;
+  const maxP = Math.max(...allPrices.filter(v=>v>0)) * 1.005;
+  const range = maxP - minP;
+
+  const marginL = 80, marginR = 20, marginT = 20, marginB = 30;
+  const chartW = W - marginL - marginR;
+  const chartH = H - marginT - marginB;
+
+  const yPos = (price) => marginT + chartH - ((price - minP) / range * chartH);
+  const xPos = (i) => marginL + (i / prices.length) * chartW;
+
+  // Grid
+  ctx.strokeStyle = 'rgba(30,58,95,0.3)';
+  ctx.lineWidth = 0.5;
+  for (let i = 0; i <= 5; i++) {
+    const y = marginT + (chartH / 5) * i;
+    ctx.beginPath(); ctx.moveTo(marginL, y); ctx.lineTo(W - marginR, y); ctx.stroke();
+    const priceLabel = maxP - (range / 5) * i;
+    ctx.fillStyle = '#556677';
+    ctx.font = '11px JetBrains Mono';
+    ctx.textAlign = 'right';
+    ctx.fillText(priceLabel.toFixed(2), marginL - 8, y + 4);
+  }
+
+  // Candles
+  const candleW = Math.max(4, chartW / prices.length - 2);
+  prices.forEach((p, i) => {
+    const x = xPos(i);
+    const bullish = p.c >= p.o;
+    ctx.strokeStyle = bullish ? '#00e676' : '#ff1744';
+    ctx.fillStyle = bullish ? 'rgba(0,230,118,0.7)' : 'rgba(255,23,68,0.7)';
+
+    // Wick
+    ctx.beginPath();
+    ctx.moveTo(x + candleW/2, yPos(p.h));
+    ctx.lineTo(x + candleW/2, yPos(p.l));
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Body
+    const bodyTop = yPos(Math.max(p.o, p.c));
+    const bodyH = Math.max(1, Math.abs(yPos(p.o) - yPos(p.c)));
+    ctx.fillRect(x, bodyTop, candleW, bodyH);
+  });
+
+  // Support/Resistance/Target lines
+  const drawLevel = (price, color, label, dash) => {
+    if (price <= 0) return;
+    const y = yPos(price);
+    if (y < marginT || y > H - marginB) return;
+    ctx.setLineDash(dash || []);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(marginL, y); ctx.lineTo(W - marginR, y); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = color;
+    ctx.font = 'bold 11px Cairo';
+    ctx.textAlign = 'left';
+    ctx.fillText(`${label}: ${price.toFixed(2)}`, marginL + 10, y - 6);
+  };
+
+  drawLevel(stock.support, '#00e676', 'الدعم', [6, 4]);
+  drawLevel(stock.resistance, '#ff1744', 'المقاومة', [6, 4]);
+  drawLevel(stock.target1, '#2979ff', 'هدف 1', [4, 4]);
+  drawLevel(stock.target2, '#b388ff', 'هدف 2', [4, 4]);
+  drawLevel(stock.stopLoss, '#ff9100', 'وقف خسارة', [2, 4]);
+  drawLevel(stock.price, '#ffd740', 'السعر الحالي', []);
+}
+
+// ========== FUNDAMENTAL SUMMARY ==========
+function generateFundamentalSummary(stock) {
+  let verdict = 'احتفاظ';
+  let conviction = 'متوسطة';
+  let reasons = [];
+
+  if (stock.pe > 0 && stock.pe < 15 && stock.roe > 15 && stock.revGrowth > 5) {
+    verdict = 'شراء'; conviction = 'عالية';
+    reasons.push('تقييم جذاب', 'عوائد ملكية قوية', 'نمو إيجابي');
+  } else if (stock.pe > 30 || stock.de > 1.5 || stock.revGrowth < -10) {
+    verdict = 'تجنّب'; conviction = 'عالية';
+    if (stock.pe > 30) reasons.push('تقييم مرتفع');
+    if (stock.de > 1.5) reasons.push('ديون مرتفعة');
+    if (stock.revGrowth < -10) reasons.push('تراجع الإيرادات');
+  } else {
+    reasons.push('أداء مالي مستقر');
+    if (stock.divYield > 3) reasons.push('توزيعات جيدة');
+  }
+
+  const emoji = verdict === 'شراء' ? '🟢' : verdict === 'تجنّب' ? '🔴' : '🟡';
+  return `<strong>${emoji} التوصية: ${verdict}</strong> — درجة القناعة: ${conviction}<br>
+  الأسباب: ${reasons.join('، ')}<br><br>
+  السهم يتداول عند مكرر ربحية ${stock.pe||'-'} مع عائد على حقوق الملكية ${stock.roe||'-'}% وهامش صافي ${stock.netMargin||'-'}%.
+  ${stock.divYield>0?'يقدم عائد توزيعات '+stock.divYield+'%.':''}
+  ${stock.de>0?'نسبة الدين إلى حقوق الملكية '+stock.de+'.':''}`;
+}
+
+// ========== INIT ==========
+renderFilterResults();
+updateStrategyCounts();
+
+// ESC to close modal
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
